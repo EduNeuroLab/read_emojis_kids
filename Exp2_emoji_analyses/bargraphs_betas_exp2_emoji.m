@@ -1,6 +1,6 @@
-%%% Bar graphs of raw betas — Experiment 2 (symbolic language / emoji task)
+%%% Bar graphs of  betas — Experiment 2 (symbolic language / emoji task)
 %
-% Generates bar plots of raw GLM beta coefficients (% signal change) from
+% Generates bar plots betas (% signal change) from
 % Experiment 2 for a chosen ROI, showing group mean responses to the
 % language and color tasks at both timepoints (before/after first grade).
 % Match and mismatch trials are averaged within each task.

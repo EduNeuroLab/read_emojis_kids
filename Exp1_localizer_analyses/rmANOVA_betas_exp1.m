@@ -1,6 +1,6 @@
-%%% rmANOVA on raw betas — Experiment 1 localizer
+%%% rmANOVA on  betas — Experiment 1 localizer
 %
-% Loads per-subject raw betas (from extract_betas_exp1.m) for both
+% Loads per-subject  betas (from extract_betas_exp1.m) for both
 % timepoints and runs a repeated-measures ANOVA with factors:
 % time (loc1/loc2) x category (words/limbs/faces/houses/objects).
 %

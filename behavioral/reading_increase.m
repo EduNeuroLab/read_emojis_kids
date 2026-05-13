@@ -34,6 +34,7 @@ T = readtable(xlsxFile, ...
     'ReadVariableNames', false, ...
     'TextType', 'string');
 
+%Choose words or pseudowords
 % Word reading (columns 1 and 3):
 % t1_raw = T{:,1};  t2_raw = T{:,3};
 

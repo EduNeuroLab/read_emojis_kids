@@ -30,11 +30,6 @@ Runs two separate repeated-measures ANOVAs on raw Experiment 2 betas — one per
 
 
 
-### `bargraphs_betas_exp2_emoji.m`
-Generates bar plots of raw GLM beta coefficients (% signal change) for the language and color tasks at both timepoints for a chosen ROI. Match and mismatch trials are averaged within each task. Individual subject dots are overlaid. Saves figures as `.tiff`, `.jpeg`, and `.pdf`.
-
-
-
 ### `bargraphs_SI_emoji_t1_t2.m`
 Generates bar plots of per-subject SIs (language vs. color task) at both timepoints for a chosen ROI, with SEM error bars and individual subject dots. Color SI is derived as the negative of the language SI. Saves figures as `.tiff`, `.jpeg`, and `.pdf`.
 

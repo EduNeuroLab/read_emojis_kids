@@ -1,6 +1,6 @@
-%%% rmANOVA on raw betas — Experiment 2, separate timepoints
+%%% rmANOVA on  betas — Experiment 2, separate timepoints
 %
-% Loads per-subject raw betas from Experiment 2 and runs two separate
+% Loads per-subject betas from Experiment 2 and runs two separate
 % repeated-measures ANOVAs — one per timepoint — with within-subject factors:
 %   task  : 1=language task, 2=color task
 %   match : 1=matching pair, 2=mismatching pair
