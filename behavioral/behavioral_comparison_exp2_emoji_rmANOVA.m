@@ -18,7 +18,7 @@ clear all;
 
 %% USER SETTINGS
 % Directory containing behavioral .mat files
-baseDir = '/path/to/data/results/behavioral';
+baseDir = 'path/to/your/data';
 
 %% Load performance and RT data for both timepoints and tasks
 perf_lingu_t1 = load(fullfile(baseDir, 'emoji_t1_lingu_perf.mat'));

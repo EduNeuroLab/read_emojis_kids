@@ -21,13 +21,13 @@
 
 %% USER SETTINGS
 % Directory containing the reading score Excel file and graphics output
-baseDir = '/path/to/data';
+baseDir = 'path/to/your/data';
 
 % Path to SLRT-II scores spreadsheet
-xlsxFile = fullfile(baseDir, 'behavioral', 'readingscore_final.xlsx');
+xlsxFile = fullfile(baseDir, 'readingscore_final.xlsx');
 
 % Output directory for figures
-outputFolder = fullfile(baseDir, 'results', 'figures', 'behavioral');
+outputFolder = 'path/to/your/output';
 
 %% Load reading scores
 T = readtable(xlsxFile, ...

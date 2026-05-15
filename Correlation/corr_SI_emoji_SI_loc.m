@@ -19,10 +19,10 @@
 ROI = 'lh_mOTS_words';  % OPTIONS: lh_mOTS_words | lh_pOTS_words | lh_OTS_limbs
 
 % Directory containing Exp 2 SI .mat files (from calculate_SI_betas_emoji.m)
-dataDir_emoji = '/path/to/data/results/selectivity_indices/exp2';
+dataDir_emoji = 'path/to/your/data';
 
 % Directory containing Exp 1 SI .mat files (from compute_SI_exp1.m)
-dataDir_loc = '/path/to/data/results/selectivity_indices/exp1';
+dataDir_loc = '/path/to/your/data';
 
 % Output directory for figures
 outputDir = '/path/to/data/results/figures/correlations';

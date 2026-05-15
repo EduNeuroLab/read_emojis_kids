@@ -13,14 +13,14 @@
 
 %% USER SETTINGS
 % Directory containing beta .mat files from extract_betas_exp2.m
-baseDir = '/path/to/data/results/betas/exp2';
+baseDir = 'path/to/your/data/';
 
-% Update filenames to match the ROI you want to analyse:
+% define to match the ROI you want to analyse:
+ROI = 'lh_mOTS_words'
 %   lh_mOTS_words | lh_pOTS_words | lh_OTS_limbs
-betas_pre  = load(fullfile(baseDir, 'lh_mOTS_words_emoji1_betas.mat'));
-betas_pre  = betas_pre.betas_all;
-
-betas_post = load(fullfile(baseDir, 'lh_mOTS_words_emoji2_betas.mat'));
+betas_pre = load(fullfile(baseDir, [ROI '_responded_pre_4cond_betas.mat']));
+betas_pre = betas_pre.betas_all;
+betas_post = load(fullfile(baseDir, [ROI '_responded_post_4cond_betas.mat']));
 betas_post = betas_post.betas_all;
 
 %% Concatenate timepoints and average match/mismatch within each task

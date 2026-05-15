@@ -15,14 +15,14 @@
 
 %% USER SETTINGS
 % Directory containing SI .mat files from compute_SI_exp1.m
-baseDir = '/path/to/data/results/selectivity_indices/exp1';
+baseDir = 'path/to/your/data';
 
 % Directory where figures will be saved
-outputFolder = '/path/to/data/results/figures/exp1';
+outputFolder = 'path/to/your/output';
 
 % ROI to analyse
 % OPTIONS: 'lh_mOTS_words' | 'lh_pOTS_words' | 'lh_OTS_limbs'
-roiName = "lh_pOTS_words";
+roiName = "lh_mOTS_words";
 
 categories = {'words','limbs','faces','houses','objects'};
 timepoints = {'loc1','loc2'};     % loc1 = before first grade, loc2 = after first grade
@@ -154,54 +154,3 @@ print(figHandle, fullfile(outputFolder, fileBase + "scatter"), '-dtiff', '-r600'
 print(figHandle, fullfile(outputFolder, fileBase + "scatter"), '-djpeg', '-r600');
 print(figHandle, fullfile(outputFolder, fileBase + "scatter"), '-dpdf', '-r600');
 
-%% Paired t-tests: loc1 vs loc2 for each category
-% Tests whether SI changes significantly from before to after first grade
-% for each visual category. Effect size = Cohen's dz (within-subject).
-
-cats = {'words','limbs','faces','houses','objects'};
-
-% Pull SI vectors for each category from the SI struct
-t1 = {SI.words.loc1,   SI.limbs.loc1,   SI.faces.loc1, ...
-      SI.houses.loc1,  SI.objects.loc1};
-t2 = {SI.words.loc2,   SI.limbs.loc2,   SI.faces.loc2, ...
-      SI.houses.loc2,  SI.objects.loc2};
-
-nCats  = numel(cats);
-p_raw  = zeros(1,nCats);
-tstat  = zeros(1,nCats);
-dz     = zeros(1,nCats);
-
-% Paired t-test and Cohen's dz per category
-for i = 1:nCats
-    [~, p_raw(i), ~, stats] = ttest(t1{i}, t2{i});
-    tstat(i) = stats.tstat;
-
-    % Cohen's dz (within-subject effect size)
-    diffVals = t2{i} - t1{i};
-    dz(i)    = mean(diffVals) / std(diffVals);
-end
-
-%% Holm-Bonferroni correction across the 5 categories
-% Controls family-wise error rate at alpha = 0.05
-[p_sorted, idx] = sort(p_raw); % sort p-values ascending
-m = nCats;
-
-sig_holm_sorted = false(1,m);
-for k = 1:m
-    alpha_k = 0.05 / (m - k + 1);
-    if p_sorted(k) < alpha_k
-        sig_holm_sorted(k) = true;
-    else
-        break
-    end
-end
-
-% Map significance back to original category order
-sig_holm = false(1,m);
-sig_holm(idx) = sig_holm_sorted;
-
-%% Results table
-results = table(cats', tstat', p_raw', sig_holm', dz',...
-    'VariableNames', {'Category','t','p_uncorrected','Significant_Holm','Cohens_dz'})
-
-disp('Alpha Holm-corrected family-wise = 0.05')

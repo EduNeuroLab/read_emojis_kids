@@ -17,13 +17,13 @@
 ROI = 'lh_mOTS_words';  % OPTIONS: lh_mOTS_words | lh_pOTS_words | lh_OTS_limbs
 
 % Directory containing SI .mat files from calculate_SI_betas_emoji.m
-baseDir = '/path/to/data/results/selectivity_indices/exp2';
+baseDir = 'path/to/your/data';
 
 % Path to SLRT-II reading score Excel file
-xlsxFile = '/path/to/data/behavioral/readingscore_final.xlsx';
+xlsxFile = '/path/to/your/data/readingscore_final.xlsx';
 
 % Output directory for figures
-outputFolder = '/path/to/data/results/figures/correlations';
+outputFolder = 'path/to/your/output';
 
 %% Load SI data for Experiment 2 (both timepoints)
 tmp = load(fullfile(baseDir, [ROI '_SI_lingu_vs_color_emoji_t1.mat']));

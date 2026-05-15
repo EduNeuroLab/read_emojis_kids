@@ -20,17 +20,17 @@
 Roi     = 'lh_mOTS_words';  % change only this: lh_mOTS_words | lh_pOTS_words | lh_OTS_limbs
 
 % Directory containing beta .mat files from extract_betas_exp1.m
-baseDir = '/path/to/data/results/betas/exp1';
+baseDir = 'path/to/your/data';
 
 % Directory where SI .mat files will be saved
 outputDir = '/path/to/data/results/selectivity_indices/exp1';
 
 %% Load betas for both timepoints
 % Files produced by extract_betas_exp1.m; contain betas_all (subjects x 10 conditions)
-betas_loc1 = load(fullfile(baseDir, sprintf('%s_loc1_betas.mat', Roi)));
+betas_loc1 = load(fullfile(baseDir, sprintf('%s_loc_t1_betas.mat', Roi)));
 betas_loc1 = betas_loc1.betas_all;
 
-betas_loc2 = load(fullfile(baseDir, sprintf('%s_loc2_betas.mat', Roi)));
+betas_loc2 = load(fullfile(baseDir, sprintf('%s_loc_t2_betas.mat', Roi)));
 betas_loc2 = betas_loc2.betas_all;
 
 %% Average grayscale and colored versions per category, take absolute value

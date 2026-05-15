@@ -15,10 +15,10 @@
 
 %% USER SETTINGS
 % Directory containing SI .mat files from calculate_SI_betas_emoji.m
-baseDir = '/path/to/data/results/selectivity_indices/exp2';
+baseDir = 'path/to/your/data';
 
 % ROI to analyse
-roiName = 'lh_OTS_limbs';  % OPTIONS: lh_mOTS_words | lh_pOTS_words | lh_OTS_limbs
+roiName = 'lh_mOTS_words';  % OPTIONS: lh_mOTS_words | lh_pOTS_words | lh_OTS_limbs
 
 %% Load SI data for both timepoints
 file_t1 = fullfile(baseDir, [roiName '_SI_lingu_vs_color_emoji_t1.mat']);

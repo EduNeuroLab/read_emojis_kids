@@ -19,10 +19,10 @@
 ROI = 'lh_mOTS_words';  % OPTIONS: lh_mOTS_words | lh_pOTS_words | lh_OTS_limbs
 
 % Directory containing SI .mat files from compute_SI_exp1.m
-dataDir = '/path/to/data/results/selectivity_indices/exp1';
+dataDir = '/path/to/your/data';
 
 % Path to SLRT-II reading score Excel file
-xlsxFile = '/path/to/data/behavioral/readingscore_final.xlsx';
+xlsxFile = '/path/to/your/data/behavioral/readingscore_final.xlsx';
 
 % Output directory for figures
 outputFolder = '/path/to/data/results/figures/correlations';

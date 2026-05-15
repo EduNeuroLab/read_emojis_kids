@@ -15,14 +15,13 @@
 ROI     = 'lh_OTS_limbs';  % change only this: lh_mOTS_words | lh_pOTS_words | lh_OTS_limbs
 
 % Directory containing beta .mat files from extract_betas_exp1.m
-dataDir = '/path/to/data/results/betas/exp1';
-
+dataDir = 'path/to/your/data';
 % Directory where figures will be saved
 outputDir = '/path/to/data/results/figures/exp1';
 
 % Load betas for both timepoints
-betas_t1 = load(fullfile(dataDir, [ROI '_loc1_betas.mat']));
-betas_t2 = load(fullfile(dataDir, [ROI '_loc2_betas.mat']));
+betas_t1 = load(fullfile(dataDir, [ROI '_loc_t1_betas.mat']));
+betas_t2 = load(fullfile(dataDir, [ROI '_loc_t2_betas.mat']));
 betas_t1 = betas_t1.betas_all;
 betas_t2 = betas_t2.betas_all;
 

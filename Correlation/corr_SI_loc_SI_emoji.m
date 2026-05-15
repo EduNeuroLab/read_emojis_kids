@@ -1,6 +1,5 @@
 %%% Correlation: Text selectivity at t1 as predictor of linguistic SI (t2) and text SI (t2)
 %
-% Tests the key predictive relationship in the paper:
 % Does text selectivity (SI: words > all) BEFORE first grade (loc1) predict
 %   (A) linguistic selectivity (SI: language > color) AFTER first grade (emoji t2)?
 %   (B) text selectivity AFTER first grade (loc2)?
@@ -15,13 +14,13 @@
 ROI = 'lh_mOTS_words';  % OPTIONS: lh_mOTS_words | lh_pOTS_words | lh_OTS_limbs
 
 % Directory containing Exp 2 SI .mat files (from calculate_SI_betas_emoji.m)
-dataDir_emoji = '/path/to/data/results/selectivity_indices/exp2';
+dataDir_emoji = 'path/to/your/data';
 
 % Directory containing Exp 1 SI .mat files (from compute_SI_exp1.m)
-dataDir_loc = '/path/to/data/results/selectivity_indices/exp1';
+dataDir_loc = 'path/to/your/data';
 
 % Output directory for figures
-outputDir = '/path/to/data/results/figures/correlations';
+outputDir = 'path/to/your/output';
 
 % Subjects to exclude (index into the full subject list)
 % sub-04 and sub-16 have no valid mOTS/pOTS ROI; for OTS-limbs use [14]

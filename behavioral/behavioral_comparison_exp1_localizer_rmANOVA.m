@@ -12,7 +12,7 @@ clear all;
 
 %% USER SETTINGS
 % Directory containing behavioral .mat files
-baseDir = '/path/to/data/results/behavioral';
+baseDir = '/path/to/your/data';
 
 % Set to true to report RTs in milliseconds; false = seconds
 convert_rt_to_ms = false;

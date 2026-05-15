@@ -84,7 +84,7 @@ for s = 1:nS
                 continue
             end
 
-            propHits(end+1,1) = val; %#ok<AGROW>
+            propHits(end+1,1) = val; 
         catch ME
             warning('Error loading %s: %s', fpath, ME.message);
         end

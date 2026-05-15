@@ -13,18 +13,18 @@
 % Run once per ROI — change ROI in USER SETTINGS below.
 
 %% USER SETTINGS
-ROI = 'lh_OTS_limbs';  % OPTIONS: lh_mOTS_words | lh_pOTS_words | lh_OTS_limbs
+ROI = 'lh_mOTS_words';  % OPTIONS: lh_mOTS_words | lh_pOTS_words | lh_OTS_limbs
 
 % Directory containing beta .mat files from extract_betas_exp2.m
-baseDir = '/path/to/data/results/betas/exp2';
+baseDir = 'path/to/your/data';
 
 % Directory where figures will be saved
-outputFolder = '/path/to/data/results/figures/exp2';
+%outputFolder = '/path/to/data/results/figures/exp2';
 
 %% Load betas for both timepoints
-betas_pre  = load(fullfile(baseDir, [ROI '_emoji1_betas.mat']));
+betas_pre  = load(fullfile(baseDir, [ROI '_responded_pre_4cond_betas.mat']));
 betas_pre  = betas_pre.betas_all;
-betas_post = load(fullfile(baseDir, [ROI '_emoji2_betas.mat']));
+betas_post = load(fullfile(baseDir, [ROI '_responded_post_4cond_betas.mat']));
 betas_post = betas_post.betas_all;
 
 all_betas = [betas_pre, betas_post];

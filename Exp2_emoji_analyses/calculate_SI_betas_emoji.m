@@ -19,14 +19,14 @@
 Roi     = 'lh_mOTS_words';  % OPTIONS: lh_mOTS_words | lh_pOTS_words | lh_OTS_limbs
 
 % Directory containing beta .mat files from extract_betas_exp2.m
-baseDir = '/path/to/data/results/betas/exp2';
+baseDir = '/path/to/your/data';
 
 % Directory where SI .mat files will be saved
 outputDir = '/path/to/data/results/selectivity_indices/exp2';
 
 %% Load betas — timepoint 1 (before first grade)
 % Conditions: 1=language match, 2=language mismatch, 3=color match, 4=color mismatch
-betas_emoji_t1_file = fullfile(baseDir, sprintf('%s_emoji1_betas.mat', Roi));
+betas_emoji_t1_file = fullfile(baseDir, sprintf('%s_responded_pre_4cond_betas.mat', Roi));
 betas_emoji_t1      = load(betas_emoji_t1_file);
 betas_emoji_t1      = betas_emoji_t1.betas_all;
 
@@ -39,7 +39,7 @@ lingu_vs_color_emoji_t1 = ((1+betas_read_t1) - (1+betas_color_t1)) ./ ((1+betas_
 color_vs_lingu_emoji_t1 = ((1+betas_color_t1) - (1+betas_read_t1)) ./ ((1+betas_read_t1) + (1+betas_color_t1))
 
 %% Load betas — timepoint 2 (after first grade)
-betas_emoji_t2_file = fullfile(baseDir, sprintf('%s_emoji2_betas.mat', Roi));
+betas_emoji_t2_file = fullfile(baseDir, sprintf('%s_responded_post_4cond_betas.mat', Roi));
 betas_emoji_t2      = load(betas_emoji_t2_file);
 betas_emoji_t2      = betas_emoji_t2.betas_all;
 

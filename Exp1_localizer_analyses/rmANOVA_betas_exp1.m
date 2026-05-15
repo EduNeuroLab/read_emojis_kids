@@ -13,18 +13,17 @@
 
 %% USER SETTINGS
 % Directory containing beta .mat files from extract_betas_exp1.m
-baseDir = '/path/to/data/results/betas/exp1';
+ROI     = 'lh_mOTS_words';  % change only this: lh_mOTS_words | lh_pOTS_words | lh_OTS_limbs
+
+% Directory containing beta .mat files from extract_betas_exp1.m
+dataDir = 'path/to/your/data';
+% Directory where figures will be saved
+outputDir = '/path/to/data/results/figures/exp1';
 
 % Load betas for both timepoints
-% Update filenames to match the ROI you want to analyse:
-%   lh_mOTS_words | lh_pOTS_words | lh_OTS_limbs  (and _odd variants)
-%
-% Note: the _odd suffix is used when ROIs were defined on odd runs only
-% (split-half approach to avoid circularity — see paper methods).
-betas_pre  = load(fullfile(baseDir, 'lh_mOTS_words_loc1_betas.mat'));
-betas_pre  = betas_pre.betas_all;
-
-betas_post = load(fullfile(baseDir, 'lh_mOTS_words_odd_loc2_betas.mat'));
+betas_pre = load(fullfile(dataDir, [ROI '_loc_t1_betas.mat']));
+betas_post = load(fullfile(dataDir, [ROI '_loc_t2_betas.mat']));
+betas_pre = betas_pre.betas_all;
 betas_post = betas_post.betas_all;
 
 %% Average grayscale and colored versions per category, concatenate timepoints
@@ -71,7 +70,7 @@ disp(ranovatable)
 data     = mean(merged_betas);
 varNames = {'Words_t1','Limbs_t1','Faces_t1','House_t1','Objec_t1', ...
             'Words_t2','Limbs_t2','Faces_t2','House_t2','Objec_t2'};
-T = array2table(data, 'VariableNames', varNames)
+T = array2table(data, 'VariableNames', varNames);
 
 %% Post-hoc comparisons (Tukey-Kramer)
 multcompare(rm, 'time',     'by', 'category', 'ComparisonType', 'tukey-kramer')

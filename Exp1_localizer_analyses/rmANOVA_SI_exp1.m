@@ -10,10 +10,10 @@
 
 %% USER SETTINGS
 % Directory containing SI .mat files from compute_SI_exp1.m
-baseDir = '/path/to/data/results/selectivity_indices/exp1';
+baseDir = '/path/to/your/data';
 
 % ROI to analyse
-roiName = 'lh_pOTS_words';  % OPTIONS: lh_mOTS_words | lh_pOTS_words | lh_OTS_limbs
+roiName = 'lh_mOTS_words';  % OPTIONS: lh_mOTS_words | lh_pOTS_words | lh_OTS_limbs
 
 %% Load SIs for all categories and both timepoints
 % Loops over all category x timepoint combinations and loads the
