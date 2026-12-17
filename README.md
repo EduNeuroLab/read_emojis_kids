@@ -1,10 +1,8 @@
 # Code Repository — README
 
-**Preliterate symbolic language processing sets the neural stage for learning to read**
+**Visual symbolic language processing sets the neural stage for learning to read**
 
-Dalski, Schulz, Klaes, Pirsch, Meinhardt, Ukaj, Faßbender, Aguilera González, Cetin, de Haas, Shing, Schwarzer & Grotheer
-
-AE Educational Neuroscience · Philipps-Universität Marburg
+Alexia Dalski, Antonia Schulz, Marie Klaes, Max Pirsch, Maria Meinhardt, Agon Ukaj, Laura Faßbender, Vicente Alejandro Aguilera González, Gizem Cetin, Ben de Haas, Yee Lee Shing,  Gudrun Schwarzer, Mareike Grotheer
 
 
 Analysis code: https://github.com/EduNeuroLab/read_emojis_kids
@@ -13,7 +11,7 @@ Analysis code: https://github.com/EduNeuroLab/read_emojis_kids
 
 ## Study Overview
 
-Formal writing is evolutionarily recent, yet the brains of literate adults contain regions — the OTS-words subregions — that respond more strongly to written text than other stimuli. This repository contains MATLAB analysis scripts for a longitudinal fMRI study that tested if symbolic language processing lays the neural foundation for reading. We followed 17 children through their first year of literacy training and related neural responses (2 fMRI experiments) to text, symbolic language processing, and emerging reading skills. We found that middle OTS-words is engaged in symbolic language processing before children learn to read, and that this early engagement predicts later text-selectivity and reading ability. 
+Formal writing is evolutionarily recent, yet the brains of literate adults contain regions in the occipito-temporal sulcus (OTS) that prefer written text over other stimuli. We tested a solution to this multidisciplinary paradox: Does visual symbolic language processing, which emerged early in human history, lay the neural foundation for reading? In a longitudinal fMRI study, we followed 17 children through their first year of literacy training and related neural responses to text, visual symbolic language processing, and emerging reading skills over time. We found that middle OTS-words is engaged in symbolic language processing before children learn to read, and that this early engagement predicts later text selectivity and reading ability. These findings suggest that literacy builds on a pre-existing neural scaffold linking vision and language.
 
 
 ## Regions of Interest (ROIs)
@@ -21,8 +19,9 @@ Formal writing is evolutionarily recent, yet the brains of literate adults conta
 - **mOTS-words** (middle OTS-words / VWFA-2): responds more to text than other visual categories.
 - **pOTS-words** (posterior OTS-words / VWFA-1): responds more to text than other categories.
 - **OTS-limbs**: adjacent control region responding preferentially to limbs. Used to test specificity of effects to OTS-words subregions.
-- **mOTS-symL**: region in the middle OTS that responds more during the symbolic language than the color task (Experiment 2), defined separately before and after first grade. Named `mOTS_lingu` in the scripts and data files.
+- **mOTS-symL**: region in the middle OTS that responds more during the symbolic language than the color task (Experiment 2), defined separately before and after first grade. earlier naming convention `mOTS_lingu` in the scripts and data files.
 - **mFus-faces / pFus-faces**: face-selective control regions.
+- **LO-objects**: object-selective controlregion
 
 In file and variable names, `t1` (or `loc1`) = before and `t2` (or `loc2`) = after first grade, and `lh_` = left hemisphere.
 
@@ -95,29 +94,12 @@ Scripts for extracting and statistically comparing behavioral performance (accur
 ### `Correlation/`
 Scripts for correlating neural selectivity indices (SIs) from both experiments with behavioral reading scores (SLRT-II) and with each other. Tests whether pre-school symbolic language processing predicts later reading ability. Also includes correlations of task performance in Experiment 2 and of ROI size with SIs and reading fluency:
 
-| Script | Content | Figure |
-|---|---|---|
-| `corr_roisize_SI_lingu.m` | mOTS-symL size vs. symbolic language SI in mOTS-words, pOTS-words and OTS-limbs | S13 |
-| `corr_responserate_SI_reading.m` | Response rate vs. SIs and reading fluency | S15A |
-| `corr_reactiontime_SI_reading.m` | Reaction time vs. SIs and reading fluency | S15B |
-| `corr_accuracy_SI_reading.m` | Accuracy (overall and by task) vs. SIs and reading fluency | S15C–F |
-| `corr_roisize_reading.m` | ROI size vs. reading fluency | S16 |
-
-Scripts that use the reading scores need `parseReadingColumn.m` on the MATLAB path.
-
 ### `ROI_size/`
 Computes the size of each functional ROI in each child's native space (`calculate_roisize.m`, run once per ROI) and saves it as `<ROI>_roisize.mat`. These files are the input for the ROI size correlations in `Correlation/`. **Requires mrVista and the ROI files of each child.**
 
 ### `DC_analyses/`
 Quantifies the spatial overlap between ROIs with the Dice coefficient and tests whether it exceeds chance-level overlap, estimated from randomly positioned, size-matched ROIs. See [`DC_analyses/README.md`](DC_analyses/README.md) for details.
 
-| Script | Content | Figure |
-|---|---|---|
-| `compute_dice_vs_chance.m` | Observed, chance and ΔDC for all ROI pairs, with t-tests (run first) | – |
-| `dice_coeff_chance.m` | Function that simulates the chance-level DC (called by the script above) | – |
-| `plot_delta_dice.m` | ΔDC between each base ROI and its neighboring ROIs | S14 |
-| `plot_fig3E_delta_dice.m` | ΔDC between mOTS-words and mOTS-symL | 3E |
-| `plot_observed_vs_chance_dice.m` | Observed DC with chance DC overlaid | – |
 
 ### `Helper/`
 Utility scripts used across multiple analyses, including helper functions and inflated cortical surface visualizations. Not meant to be run directly.
