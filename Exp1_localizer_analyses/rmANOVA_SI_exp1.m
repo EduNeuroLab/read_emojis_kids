@@ -10,7 +10,7 @@
 
 %% USER SETTINGS
 % Directory containing SI .mat files from compute_SI_exp1.m
-baseDir = '/path/to/your/data';
+baseDir = '/mnt/AD_dalski_l/projekt-lw_grotheer/projects/emojiKids/Alexia/newPreprocPipeline/alexiaCode/upload_clean_code/forgithub/data';
 
 % ROI to analyse
 roiName = 'lh_mOTS_words';  % OPTIONS: lh_mOTS_words | lh_pOTS_words | lh_OTS_limbs
