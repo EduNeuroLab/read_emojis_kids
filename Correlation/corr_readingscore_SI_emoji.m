@@ -47,9 +47,9 @@ t1 = parseReadingColumn(t1_raw);
 t2 = parseReadingColumn(t2_raw);
 
 %% Correlations: reading t2 vs linguistic SI at t1 and t2
-% Colors: light teal = SI t1, dark teal = SI t2
-col_t1 = [72 188 188] / 255;
-col_t2 = [0 150 160]  / 255;
+% Colors: light blue = SI t1, dark blue = SI t2
+col_t1 = [135 187 240] / 255;
+col_t2 = [60 135 215]  / 255;
 
 x  = t2;  % predictor: reading after first grade
 y1 = SI_emoji_t1_lingu;

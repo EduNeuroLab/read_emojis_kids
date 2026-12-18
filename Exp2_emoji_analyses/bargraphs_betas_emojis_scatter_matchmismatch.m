@@ -45,12 +45,12 @@ xerror  = std(data, 0, 1) ./ sqrt(size(data,1));
 %% Colors
 % language task = teals (light/dark), color task = browns (light/dark)
 % light = t1, dark = t2; match and mismatch share the same color
-cols = [72  188 188;
-        72  188 188;
+cols = [135 187 240;
+        135 187 240;
        220  188 160;
        220  188 160;
-         0  150 160;
-         0  150 160;
+         60 135 215;
+         60 135 215;
        145  105  63;
        145  105  63] / 255;
 

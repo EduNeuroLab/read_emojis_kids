@@ -43,7 +43,7 @@ end
 fprintf('max subject value: %.3f / %.3f\n', max(D));
 
 %% Colors
-roiColors   = [72 188 188; 0 150 160] / 255;
+roiColors   = [135 187 240; 60 135 215] / 255;
 stripeColor = [1 153 8] / 255;            % mOTS-words green
 
 %% Layout (pixels)

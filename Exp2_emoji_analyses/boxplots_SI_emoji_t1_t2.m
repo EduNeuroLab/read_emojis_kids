@@ -30,9 +30,9 @@ SI_emoji_t2_lingu = tmp.lingu_vs_color_emoji_t2;
 data = [SI_emoji_t1_lingu, SI_emoji_t2_lingu];
 
 %% Colors and plot settings
-% language task = teals (light t1 / dark t2)
-cols = [72 188 188;
-         0 150 160] / 255;
+% language task = blues (light t1 / dark t2)
+cols = [135 187 240;
+         60 135 215] / 255;
 
 darkFactor = 0.7;
 dotSize    = 35;

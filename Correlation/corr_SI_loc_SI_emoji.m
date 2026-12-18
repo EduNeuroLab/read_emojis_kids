@@ -63,8 +63,8 @@ mdlA = fitlm(xA, yA);
 mdlB = fitlm(xB, yB);
 
 %% Figure: loc SI t1 predicting both linguistic SI t2 and text SI t2
-% Colors: teal = lingu SI t2, dark green = text SI t2
-col_lingu = [0 150 160]  / 255;
+% Colors: blue = lingu SI t2, dark green = text SI t2
+col_lingu = [60 135 215]  / 255;
 col_text  = [94 179  66] / 255;
 
 xmin_auto = -0.15;

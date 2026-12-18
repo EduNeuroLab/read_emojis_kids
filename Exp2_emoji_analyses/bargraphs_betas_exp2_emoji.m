@@ -45,8 +45,8 @@ xerror  = std(data, 0, 1) ./ sqrt(size(data,1));
 
 %% Colors
 % language task = teals (light/dark), color task = browns (light/dark)
-cols = [72  188 188;
-         0  150 160;
+cols = [135 187 240;
+         60 135 215;
        220  188 160;
        145  105  63] / 255;
 
